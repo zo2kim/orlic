@@ -3,40 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="orlic" />
-    <meta property="og:description" content="ORLIC은 피부 본연의 흐름을 회복시키는 데 집중하는 프리미엄 비건 뷰티 브랜드입니다.
-       우리는 이를 위해 자연 유래 성분, 제형 혁신, 감각적인 사용 경험을 유기적으로 연결합니다."/>
-    <meta property="og:url" content="https://zo2kim.github.io/orlic" />
-    <meta property="og:site_name" content="orlic" />  
-    <meta property="og:image" content="https://zo2kim.github.io/orlic/images/common/og-image.png" />
-    <title>orlic</title>
-     
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ORLIC">
+    <meta property="og:description" content="ORLIC은 피부 본연의 흐름을 회복시키는 데 집중하는 프리미엄 비건 뷰티 브랜드입니다. 우리는 이를 위해 자연 유래 성분, 제형 혁신, 감각적인 사용 경험을 유기적으로 연결합니다.">
+    <meta property="og:url" content="https://zo2kim.github.io/orlic/">
+    <meta property="og:site_name" content="ORLIC">
+    <meta property="og:image" content="https://zo2kim.github.io/orlic/images/common/og-image.png">
+
+    <title>ORLIC</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,200..400,0,0" />
     <link rel="stylesheet" href="../css/layout.css">
 </head>
 <body>
     <header class="header">
-        <h1 class="logo">
-            <a href="">ORLIC</a>
-        </h1>
+    <h1 class="logo">
+        <a href="#"><img src="../images/common/logo.svg" alt="ORLIC"></a>
+    </h1>
 
-        <nav class="gnb">
-            <ul>
-                <li><a href="">About us</a></li>
-                <li><a href="">Shop</a></li>
-                <li><a href="">Community</a></li>
-                <li><a href="">B2B</a></li>
-            </ul>
-        </nav>
-        <div class="util">
-            <a href="">KR</a>
-            <a href="">EN</a>
-            <a href="">Login</a>
-            <a href="">Cart</a>
+    <nav class="gnb" aria-label="주요 메뉴">
+        <ul>
+            <li><a href="#">About us</a></li>
+            <li>
+                <a href="#">Shop</a>
+                <ul class="sub">
+                    <li><a href="#">Best</a></li>
+                    <li><a href="#">Skincare</a></li>
+                    <li><a href="#">Bodycare</a></li>
+                    <li><a href="#">Mask</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#">Community</a>
+                <ul class="sub">
+                    <li><a href="#">Notice</a></li>
+                    <li><a href="#">Q&A</a></li>
+                </ul>
+            </li>
+            <li><a href="#">B2B</a></li>
+        </ul>
+    </nav>
+  <div class="util">
+    <div class="lang">
+        <button type="button" aria-label="언어 선택">
+            <span class="material-symbols-outlined" aria-hidden="true">language</span>
+        </button>
+        <ul>
+            <li><a href="#">KR</a></li>
+            <li><a href="#">EN</a></li>
+        </ul>
+    </div>
+    <a href="#" aria-label="로그인"><span class="material-symbols-outlined" aria-hidden="true">login</span></a>
+    <a href="#" aria-label="장바구니"><span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span></a>
+    <a href="#" aria-label="위시리스트"><span class="material-symbols-outlined" aria-hidden="true">favorite</span></a>
+    <a href="#" aria-label="마이페이지"><span class="material-symbols-outlined" aria-hidden="true">person</span></a>
+</div>
+</header>
+
+<main class="container">
+    <section class="main-visual"></section>
+
+    <section class="just-arrived">
+        <h2>Just Arrived</h2>
+        <ul class="product-list"></ul>
+    </section>
+
+    <section class="brand-intro">
+        <h2>Let your skin return to its natural flow</h2>
+        <p>…</p>
+        <a href="#" class="btn-more">View More</a>
+    </section>
+
+    <div class="marquee"></div>
+
+    <section class="approach">
+        <h2 class="blind">Brand Approach</h2>
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"></div>
+                <div class="swiper-slide"></div>
+                <div class="swiper-slide"></div>
+            </div>
         </div>
-        <main class="container">
-            </section>
-        </main>
-    </header>
-</body>
-</html>
+    </section>
+
+    <section class="moments">
+        <h2>Moments of ORLIC</h2>
+        <ul class="gallery"></ul>
+    </section>
+</main>
+
+<footer class="footer"></footer>

@@ -1,29 +1,150 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@use 'vars' as *;
 
-ul,
-li {
-  list-style: none;
-}
+/* ==========================================================
+   RESET
+========================================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+html { font-size: 16px; }
 
 body {
-  font-family: sans-serif;
+    font-family: $font-base;
+    color: $color-text;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
 }
 
-.container {
-  width: 100%;
+ul, li { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+.blind {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
 }
 
+/* ==========================================================
+   HEADER
+========================================================== */
 .header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 100;
+    width: 100%;
+    height: $header-h;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: $color-bg;
+
+    // 로고: 가운데
+    .logo {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+
+        img { height: 28px; }
+    }
+
+    // GNB: 왼쪽
+    .gnb {
+        > ul {
+            display: flex;
+            gap: 40px;
+        }
+
+        > ul > li {
+            position: relative;
+            height: $header-h;
+            display: flex;
+            align-items: center;
+
+            > a {
+                font-size: 16px;
+                font-weight: 500;
+            }
+        }
+
+        .sub {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            min-width: 140px;
+            padding: 16px 0;
+            text-align: center;
+            background: $color-bg;
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, 8px);
+            transition: opacity .3s, transform .3s, visibility .3s;
+
+            a {
+                display: block;
+                padding: 6px 20px;
+                font-size: 14px;
+                color: #666;
+                transition: color .2s;
+
+                &:hover { color: $color-text; }
+            }
+        }
+
+        > ul > li:hover .sub,
+        > ul > li:focus-within .sub {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, 0);
+        }
+    }
+
+    // util: 오른쪽
+    .util {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        a, button { display: inline-flex; }
+
+        .material-symbols-outlined {
+            font-size: 24px;
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    }
+
+    // 언어 선택
+    .lang {
+        position: relative;
+
+        ul {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            padding: 8px 0;
+            background: $color-bg;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%);
+            transition: opacity .3s, visibility .3s;
+
+            a { padding: 4px 16px; font-size: 14px; }
+        }
+
+        &:hover ul,
+        &:focus-within ul {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
 }
+
+.container { padding-top: $header-h; }
+
+/* ==========================================================
+   MAIN
+========================================================== */
