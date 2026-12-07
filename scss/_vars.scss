@@ -1,5 +1,13 @@
-$font-base: "Pretendard", sans-serif;
+$font-base: 'Crimson Pro', 'Pretendard', serif;
+$font-ko: 'Pretendard', sans-serif;
 $color-text: #222;
 $color-bg: #fff;
+$color-point: #7A8F76;      // 스크롤 후 텍스트·로고 색
+$color-header-bg: #f3eeed;  // 스크롤 후 헤더 배경
+$color-line: #ddd;          // 스크롤 후 헤더 아래 선
 $header-h: 80px;
 $inner: 1600px;
+$color-bg: #f3eeed;            // 사이트 기본 배경 (페이지, 헤더, 서브메뉴)
+$color-header-bg: $color-bg;
+$main-color:#466441;
+$color-border: #c7d0c4;
