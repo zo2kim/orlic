@@ -262,7 +262,9 @@ img { display: block; max-width: 100%; }
     padding: 120px 40px;
     text-align: center;
     background: #f7f5f0;
-
+    background-image: url("../images/main/m_banner_bg.jpg");
+    background-size: cover;
+    background-attachment: fixed;
     .eng { font-size: 48px; font-weight: 300; line-height: 1.2; }
     .kor-title { margin-top: 24px; font-size: 24px; font-weight: 500; }
     .desc { margin-top: 24px; font-size: 16px; line-height: 1.8; color: #555; }
