@@ -62,3 +62,18 @@ onScroll();   // 새로고침했을 때 스크롤 위치가 중간이어도 맞�
     document.fonts.ready.then(build);
     window.addEventListener('resize', build);
 })();
+// APPROACH 슬라이드
+if (typeof Swiper !== 'undefined' && document.querySelector('.approach-swiper')) {
+    new Swiper('.approach-swiper', {
+        loop: true,
+        speed: 600,
+        pagination: {
+            el: '.approach .swiper-pagination',
+            type: 'progressbar',
+        },
+        navigation: {
+            prevEl: '.approach .btn-prev',
+            nextEl: '.approach .btn-next',
+        },
+    });
+}
