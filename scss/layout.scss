@@ -305,6 +305,10 @@ img { display: block; max-width: 100%; }
         color: #fff;
         font-size: 16px;
         font-weight: 600;
+        transition: background .3s, color .3s;
+        &:hover {                                
+        background: $color-point;
+    }
     }
 }
 
