@@ -77,3 +77,25 @@ if (typeof Swiper !== 'undefined' && document.querySelector('.approach-swiper'))
         },
     });
 }
+// MOMENTS 슬라이드
+(function () {
+    const el = document.querySelector('.moments-swiper');
+    if (typeof Swiper === 'undefined' || !el) return;
+
+    const count = el.querySelectorAll('.swiper-slide').length;
+
+    new Swiper(el, {
+        slidesPerView: 2,                 // 768px 이하: 2개
+        spaceBetween: 20,
+        loop: count > 4,                  // 이미지가 4개 넘을 때만 무한 반복
+        rewind: count <= 4,               // 4개 이하면 끝에서 처음으로 되돌아감
+        autoplay: {
+            delay: 5000,
+            disableOnInteraction: true,
+        },
+        breakpoints: {
+            769:  { slidesPerView: 3 },   // 769~1320px: 3개
+            1321: { slidesPerView: 4 },   // 1321px 이상: 4개
+        }
+    });
+})();

@@ -354,50 +354,132 @@ img { display: block; max-width: 100%; }
 }
 /* APPROACH */
 .approach {
-    .swiper-slide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100vh;
+    min-height: 720px;
+
+    .approach-visual {
+        background: url('../images/main/approach-bg.jpg') center / cover no-repeat;
+    }
+
+    .approach-slider {
         position: relative;
-        height: 80vh;
-        min-height: 560px;
+        overflow: hidden;
+        background: #fff;
+    }
 
-        img { width: 100%; height: 100%; object-fit: cover; }
+    .swiper {
+        width: 100%;
+        height: 100%;
+    }
 
-        .txt {
-            position: absolute;
-            left: 80px;
-            bottom: 80px;
-            max-width: 560px;
-            color: #fff;
+    .swiper-slide {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 126px;
+        text-align: center;
+        color: $main-color;
 
-            h3 { font-size: 40px; font-weight: 600; }
-            strong { display: block; margin-top: 16px; font-size: 20px; font-weight: 500; }
-            p { margin-top: 12px; font-size: 16px; line-height: 1.7; }
+        h3 {
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .illust {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 320px;
+            height: 310px;
+            margin-top: 48px;
+
+            img { max-width: 100%; max-height: 100%; }
+        }
+
+        strong {
+            margin-top: 60px;
+            font-family: $font-ko;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        p {
+            margin-top: 14px;
+            font-family: $font-ko;
+            font-size: 13px;
+            line-height: 1.85;
+            color: #555;
         }
     }
 
-    .swiper-pagination {
-        bottom: 32px;
+    .swiper-pagination-progressbar.swiper-pagination-horizontal {
+        top: auto;
+        bottom: 120px;
+        left: 50%;
+        width: 619px;
+        max-width: calc(100% - 160px);
+        height: 2px;
+        transform: translateX(-50%);
+        background: #e5e5e5;
 
-        .swiper-pagination-bullet { background: #fff; opacity: .6; }
-        .swiper-pagination-bullet-active { opacity: 1; }
+        .swiper-pagination-progressbar-fill { background: $main-color; }
+    }
+
+    .btn-prev,
+    .btn-next {
+        position: absolute;
+        top: 50%;
+        z-index: 10;
+        width: 17px;
+        height: 51px;
+        transform: translateY(-50%);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+    }
+
+    .btn-prev {
+        left: 55px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='51' viewBox='0 0 17 51'%3E%3Cpolyline points='16,1 1,25.5 16,50' fill='none' stroke='%23466441' stroke-width='1'/%3E%3C/svg%3E");
+    }
+
+    .btn-next {
+        right: 55px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='51' viewBox='0 0 17 51'%3E%3Cpolyline points='1,1 16,25.5 1,50' fill='none' stroke='%23466441' stroke-width='1'/%3E%3C/svg%3E");
     }
 }
 
 /* MOMENTS */
 .moments {
-    padding: 120px 40px;
+    padding: 130px 40px 120px;
 
-    h2 { margin-bottom: 48px; font-size: 40px; font-weight: 600; text-align: center; }
+    h2 {
+        margin-bottom: 56px;
+        font-size: 48px;
+        font-weight: 600;
+        line-height: 1.2;
+        text-align: center;
+        color: $main-color;
+    }
 
-    .gallery {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 16px;
+    .moments-slide-wrap {
+        max-width: 1580px;
+        margin: 0 auto;
+    }
 
-        li { aspect-ratio: 1 / 1; overflow: hidden; }
-        img { width: 100%; height: 100%; object-fit: cover; }
+    .swiper { overflow: hidden; }
+
+    .swiper-slide img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
     }
 }
-
 /* ==========================================================
    FOOTER
 ========================================================== */
