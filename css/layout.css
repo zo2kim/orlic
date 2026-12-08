@@ -260,71 +260,98 @@ img {
 
 /* BRAND INTRO */
 .brand-intro {
+  color: #fff;
   padding: 120px 40px;
   text-align: center;
   background: #f7f5f0;
   background-image: url("../images/main/m_banner_bg.jpg");
   background-size: cover;
   background-attachment: fixed;
-  color: #fff;
 }
 .brand-intro .eng {
-  font-size: 40px;
-  font-weight: 400;
+  font-size: 48px;
+  font-weight: 300;
   line-height: 1.2;
-  color: #fff;
 }
 .brand-intro .kor-title {
-  margin-top: 15px;
-  font-size: 20px;
-  font-weight: 400;
+  margin-top: 24px;
+  font-size: 24px;
   font-weight: 500;
-  color: #fff;
 }
 .brand-intro .desc {
   margin-top: 24px;
   font-size: 16px;
   line-height: 1.8;
   color: #555;
-  color: #fff;
+}
+.brand-intro .eng {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.brand-intro .kor-title {
+  margin-top: 10px;
   font-family: "Pretendard", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.brand-intro .desc {
+  margin-top: 36px;
+  font-family: "Pretendard", sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #fff;
 }
 .brand-intro .btn-more {
-  display: inline-block;
-  margin-top: 40px;
-  padding: 15px 30px;
-  border-radius: 5px;
-  font-size: 20px;
-  transition: background 0.3s, color 0.3s;
-  background-color: #466441;
-}
-.brand-intro .btn-more:hover {
-  background: #7A8F76;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 131px;
+  height: 50px;
+  margin-top: 48px;
+  border-radius: 4px;
+  background: #466441;
   color: #fff;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 /* MARQUEE */
 .marquee {
   overflow: hidden;
-  padding: 32px 0;
-  border-top: 1px solid #eee;
-  border-bottom: 1px solid #eee;
+  height: 53px;
+  background: #f3eeed;
+  color: #466441;
 }
 .marquee .marquee-track {
   display: flex;
+  align-items: center;
   width: -moz-max-content;
   width: max-content;
-  animation: marquee 30s linear infinite;
+  height: 100%;
+  animation: marquee 50s linear infinite;
+  will-change: transform;
 }
 .marquee ul {
   display: flex;
+  align-items: center;
   flex-shrink: 0;
 }
 .marquee li {
-  padding-right: 80px;
-  font-size: 56px;
-  font-weight: 300;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
   white-space: nowrap;
+}
+.marquee li::after {
+  content: "";
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+  margin: 0 60px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 @keyframes marquee {

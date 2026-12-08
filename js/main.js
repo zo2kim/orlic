@@ -21,3 +21,44 @@ function onScroll() {
 
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();   // 새로고침했을 때 스크롤 위치가 중간이어도 맞게 적용
+// MARQUEE: 화면 너비에 맞춰 복제해서 끊김 없이 반복
+(function () {
+    const track = document.querySelector('.marquee-track');
+    if (!track) return;
+
+    const original = track.querySelector('.marquee-list');
+    const baseHTML = original.innerHTML;
+    const SPEED = 70;          // 초당 이동 거리(px), 클수록 빠름
+    let builtFor = 0;          // 마지막으로 만든 화면 너비
+
+    function build() {
+        if (window.innerWidth <= builtFor) return;   // 더 넓어졌을 때만 다시 만듦
+        builtFor = window.innerWidth;
+
+        // 1) 기본 한 쌍의 너비 측정
+        track.innerHTML = '';
+        const probe = original.cloneNode(true);
+        track.appendChild(probe);
+        const unit = probe.offsetWidth;
+        track.innerHTML = '';
+
+        // 2) 절반이 화면보다 넓어지도록 반복 횟수 계산
+        const repeat = Math.ceil(window.innerWidth / unit) + 1;
+        const html = baseHTML.repeat(repeat);
+
+        // 3) 똑같은 묶음 2개 (translateX(-50%)로 이음새 없이 반복)
+        for (let i = 0; i < 2; i++) {
+            const ul = document.createElement('ul');
+            ul.className = 'marquee-list';
+            ul.innerHTML = html;
+            track.appendChild(ul);
+        }
+
+        // 4) 속도를 일정하게 (이동 거리 ÷ 속도)
+        track.style.animationDuration = (track.firstElementChild.offsetWidth / SPEED) + 's';
+    }
+
+    // 폰트가 로드된 뒤에 측정해야 너비가 정확함
+    document.fonts.ready.then(build);
+    window.addEventListener('resize', build);
+})();
