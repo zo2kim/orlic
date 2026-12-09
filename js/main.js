@@ -99,3 +99,30 @@ if (typeof Swiper !== 'undefined' && document.querySelector('.approach-swiper'))
         }
     });
 })();
+// 언어 선택: 클릭하면 열고, 바깥을 클릭하거나 Esc를 누르면 닫기
+(function () {
+    const lang = document.querySelector('.header .lang');
+    if (!lang) return;
+
+    const btn = lang.querySelector('button');
+
+    function setOpen(open) {
+        lang.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open);
+    }
+
+    btn.setAttribute('aria-expanded', 'false');
+
+    btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setOpen(!lang.classList.contains('is-open'));
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!lang.contains(e.target)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOpen(false);
+    });
+})();
